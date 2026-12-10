@@ -1,0 +1,34 @@
+# Dreamcatchers M.C. KC.MO — Cloudflare PWA v2.0.0
+
+Redesigned to follow the approved six-screen reference: charcoal/copper/blue, compact photo menu, bottom navigation, optional Stripe checkout, order timeline, kitchen, television pickup board and admin tiles. Food thumbnails are illustrative crops from the supplied concept; replace with actual clubhouse photos as desired. No menu prices or required donations. The checkout screen links to Stripe-hosted payment collection rather than collecting card details in this app. Cash App Pay is available only if Stripe offers it for the merchant and payment flow.
+
+## Deploy on Cloudflare
+
+1. Install Node.js, extract this ZIP, open a terminal in the project directory and run `npm install` then `npx wrangler login`.
+2. Create the database with `npx wrangler d1 create dreamcatchers-donations` (or reuse the v1.1 donation database ID). Put its returned ID in `wrangler.toml`. Do not use the older priced-menu database without a migration.
+3. Run `npm run db:remote` to create the schema (including the new catalog_override table). This is additive for v1.1. Back up existing data first.
+4. Run `npx wrangler secret put STAFF_SECRET` and choose a strong random secret, NOT 1234. Staff use this to unlock Kitchen and Admin.
+5. Optional: create an approved, customer-chosen-amount Stripe Payment Link for voluntary general support. Set `DONATION_LINK` in `wrangler.toml` to its HTTPS buy.stripe.com URL. Enable eligible payment methods in Stripe. The app does not collect card details, link payments to orders, or track donation revenue. Confirm merchant and licensing eligibility before launch.
+6. For web push, generate VAPID keys once using `npm run push:keys`. Set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` with `npx wrangler secret put` for each; set `VAPID_SUBJECT` to a monitored contact email in wrangler.toml. Test delivery on actual devices. On iPhone, install from Safari via Add to Home Screen before enabling web push.
+7. `npm run deploy`. Open the resulting HTTPS address. For a branded URL, add your owned custom domain in Cloudflare Workers & Pages > your Worker > Settings > Domains & Routes. No ChatGPT URL or branding is needed once independently hosted.
+
+## Local development
+
+`npm run db:local` then `npm run dev`; set `STAFF_SECRET` in a local `.dev.vars` file. The separate double-click HTML is a self-contained simulation; download and open it in a desktop browser with JavaScript enabled. Demo PIN 1234. It does not send real payments or network push. Browser viewers that block JavaScript will show a static menu only.
+
+## Daily use
+
+- Menu: Food, Drinks, Snacks, Specials; search, quantity controls, notes and table references.
+- Cart: submit order without payment. Optional donations are independent of fulfillment.
+- Tracking: Received, Preparing, Ready, Collected; opt in to notifications.
+- Kitchen: enter staff secret; start preparation, mark ready, mark collected. Use the stage tabs to see each group.
+- Pickup Board: ready and preparing order numbers only. Full-screen button for TV. No customer names.
+- Admin: menu editor supports adding, editing, moving and publishing items; sold-out controls, counts and popular-item analytics (latest 300 orders), notifications, update and connection panels. Menu changes sync on polling. Use Cloudflare deployments to publish software updates; increment APP_VERSION in wrangler.toml and cache version in public/sw.js. Staff can check for new releases in the app. Not an arbitrary remote code installer.
+- QR: `pip install 'qrcode[pil]'` then `python make-qr.py https://YOUR-LIVE-URL menu-qr.png`. Print it for tables. Admin can share the deployed URL.
+
+## Validation and limitations
+
+The front end was exercised in Chromium at phone and tablet sizes using the standalone HTML injected into a browser page (direct local file navigation blocked by the test environment). Tested: menu thumbnails, cart, placing orders, staff login, status changes, ready tracking, pickup board, menu edits. Source syntax checked. The Worker, D1, Stripe and actual background push have not been deployed or live-tested. The design follows the reference but is responsive, not a pixel-for-pixel static image. Payment fields are simulated only in the local preview. In production they appear at Stripe's hosted checkout; this can look different from the reference. Stock food thumbnails are concept illustrations and other items use icons. No representation of charitable or tax-exempt status is made. Confirm licensing, taxes, privacy and merchant rules, apply Cloudflare rate limiting and staff access protections, backups, and test on real devices before launch. Verify web-push compatibility in the deployed runtime. 
+
+## Production database provisioning update
+The dedicated D1 database `dreamcatchers-donations` was created on Cloudflare and verified with all four application tables and the orders_status index. Database ID `b3b2f930-f759-46c1-b6e7-302bc974ff07` is set in wrangler.toml. Worker upload and domain routing remain pending. Use the launcher to verify the existing database and deploy.
