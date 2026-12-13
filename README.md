@@ -62,3 +62,7 @@ More stays open through touch focus changes. The scheduled Worker checks deploye
 ## Kansas City rides · 3.7.3
 
 Ten editorial picks with Google Maps waypoints, difficulty estimates and Missouri and Kansas road conditions. Staff edits take precedence. Community cards retain project headings and status without captions.
+
+## Waze · 3.7.6
+
+Road hazards and Ride Routes open the Kansas City Waze map. Venue and route links use Waze address searches. DreamBook passes the next checkpoint coordinates to Waze on request. No Waze incident data is imported.
