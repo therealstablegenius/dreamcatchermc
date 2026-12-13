@@ -46,3 +46,7 @@ Dream Vision sits next to Club news. Axiom0 is the video host persona for Worker
 Open /menu?view=admin → Club Pages to manage /events, /gallery, /merch, /routes and /community. See Instructions & Developer for the full workflow. Hidden entries stay in D1. Public calendars use Central time. The clock follows the device clock converted to America/Chicago. Merch is supporter-only and checkout requires a staff-provided Stripe Payment Link. Confirm partner details and dates before marking a proposal confirmed. Route suggestions use Google Maps directions and may reroute.
 
 Run node test-club.mjs with Node 24 for publishing, hiding, stale edit, access and payment link checks. The Worker creates club_pages on first use, with one-time starter entries. Uploaded photos are compressed in the browser and stored as JPEGs in D1.
+
+## Monthly calendar · 3.7.0
+
+Open /events. Select a date or choose a category, including Chiefs, NFL game and Biker roundup. The 2026 regular-season ESPN scoreboard snapshot covers weeks 1–18. Unconfirmed kickoffs stay off the grid. Twice daily during those weeks the Worker checks ESPN for kickoff changes in the current and following three weeks. Staff overrides take priority. Club Pages → Rides & Events includes search and multi-day listings. Calendar and event dates use America/Chicago. Google Calendar game duration is an estimate. Photos on the event, route and community pages also have separate editable Gallery listings.
