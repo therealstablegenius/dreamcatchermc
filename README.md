@@ -50,3 +50,7 @@ Run node test-club.mjs with Node 24 for publishing, hiding, stale edit, access a
 ## Monthly calendar · 3.7.0
 
 Open /events. Select a date or choose a category, including Chiefs, NFL game and Biker roundup. The 2026 regular-season ESPN scoreboard snapshot covers weeks 1–18. Unconfirmed kickoffs stay off the grid. Twice daily during those weeks the Worker checks ESPN for kickoff changes in the current and following three weeks. Staff overrides take priority. Club Pages → Rides & Events includes search and multi-day listings. Calendar and event dates use America/Chicago. Google Calendar game duration is an estimate. Photos on the event, route and community pages also have separate editable Gallery listings.
+
+## Navigation checks · 3.7.1
+
+More stays open through touch focus changes. The scheduled Worker checks deployed navigation links, section IDs, page titles and shared menu assets every 15 minutes. Staff can inspect the latest result or run it again under Admin → Club Pages → Navigation checks. The server check does not emulate taps. Run node test-navigation.mjs for the monitor test with an intentionally broken fixture.
