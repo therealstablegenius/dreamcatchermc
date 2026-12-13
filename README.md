@@ -54,3 +54,7 @@ Open /events. Select a date or choose a category, including Chiefs, NFL game and
 ## Navigation checks · 3.7.1
 
 More stays open through touch focus changes. The scheduled Worker checks deployed navigation links, section IDs, page titles and shared menu assets every 15 minutes. Staff can inspect the latest result or run it again under Admin → Club Pages → Navigation checks. The server check does not emulate taps. Run node test-navigation.mjs for the monitor test with an intentionally broken fixture.
+
+## Clubhouse support and Gallery · 3.7.2
+
+/donate is separate from food ordering. Only configure DONATION_LINK with the club’s approved live Stripe payment link. The page offers directions without a link and collects no donor details. The Gallery retains alt text and presents photos without captions.
