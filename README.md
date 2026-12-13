@@ -58,3 +58,7 @@ More stays open through touch focus changes. The scheduled Worker checks deploye
 ## Clubhouse support and Gallery · 3.7.2
 
 /donate is separate from food ordering. Only configure DONATION_LINK with the club’s approved live Stripe payment link. The page offers directions without a link and collects no donor details. The Gallery retains alt text and presents photos without captions.
+
+## Kansas City rides · 3.7.3
+
+Ten editorial picks with Google Maps waypoints, difficulty estimates and Missouri and Kansas road conditions. Staff edits take precedence. Community cards retain project headings and status without captions.
