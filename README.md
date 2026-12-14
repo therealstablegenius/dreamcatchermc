@@ -66,3 +66,17 @@ Ten editorial picks with Google Maps waypoints, difficulty estimates and Missour
 ## Waze · 3.7.6
 
 Road hazards and Ride Routes open the Kansas City Waze map. Venue and route links use Waze address searches. DreamBook passes the next checkpoint coordinates to Waze on request. No Waze incident data is imported.
+
+## Dream TV, kitchen switch, new-order alerts, cancel & clear board, VIP finish · 3.8.0
+
+**Dream TV (/tv).** Dream Vision's playlist now also runs as a 24/7 channel. Everyone watching sees the same video at the same moment, with an Up next guide, an ON AIR badge and tap-for-sound. It uses the reusable `channel-player.js` web component (no dependencies). Lengths come from the YouTube Data API when `YOUTUBE_API_KEY` is set and are stored in the new `vision_dur` table. Without the key, staff can type lengths in Admin → News, Events & Vision → Dream TV, and players learn lengths as videos play. Channel settings (name, shuffle, restart) live in `vision_tv`. API: `GET /api/tv` (public, cached 60 s), `GET/POST /api/staff/tv`. Dream TV is in the club nav and in the navigation monitor.
+
+**Kitchen open/closed.** Kitchen → 🟢/🔴 switch with an optional customer message. Closed shows a banner on the menu and cart, disables ordering, and `POST /api/orders` returns 403. State lives in `kitchen_state`, which is created on first use and also in schema.sql. API: `GET /api/kitchen`, `POST /api/staff/kitchen {open, message}`. The menu config includes `kitchen`.
+
+**New-order alerts.** Each new order pushes to every kitchen device that tapped 🔔 *New-order alerts on this device*. Those subscriptions are stored in `subscriptions` under order_id `__kitchen__`, and `POST /api/staff/kitchen-alerts` saves one. The open Kitchen screen also chimes and shows the order number. Phone alerts need `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` and a real `VAPID_SUBJECT` email in wrangler.toml.
+
+**Cancel & clear board.** Staff can cancel any order that is not collected yet (Received, Preparing or Ready). `POST /api/staff/board-clear {all:false}` marks ready orders collected. `{all:true}` (End of night) also cancels orders not yet ready.
+
+**VIP finish.** `public/vip.css` loads after each page's styles on every page. It adds engraved Cinzel headings, spaced kickers, a glass header with a copper hairline, glass cards, pill buttons and copper focus rings. It is cosmetic only, and the approved palette and layouts are unchanged. Delete the `<link href="/vip.css">` line on any page to opt out.
+
+**Deploy.** Cloudflare Workers Builds is connected to this repo. Every push to `main` unpacks `Dreamcatchers-Cloudflare-Ready.zip` and runs `wrangler deploy` with the same Worker, D1, routes, crons and secrets. No new cron triggers were added. Run `npm run db:remote` once for the new tables, or let them create themselves on first use. Bump `APP_VERSION` and the `CACHE` name in `public/sw.js` with each release.
