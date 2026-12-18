@@ -1,3 +1,13 @@
+# DreamBook Guardian — Dreamcatchers M.C. Kansas City
+
+**Ride with confidence. Return with certainty.**
+
+DreamBook Guardian is the Dreamcatchers M.C. rider platform, built for experienced riders (40-75) who invest in quality equipment and prioritize getting home safely. Dependability over novelty: Crash Guard crash detection (AlienNode kinematic engine), medical card alerts, check-in timer, parked theft protection, weather voice, dashcam, push-to-talk intercom, live pack map, spoken guidance, fuel range, and preventative-maintenance reminders.
+
+Engineered to a measurable standard with published status, and a reference standard stack applied honestly: MISRA C:2025, ISO 26262-12, NIST SP 800-218, MIL-STD-810, IP67/IP68. No certification or compliance claimed that has not been earned; no system can guarantee a safe outcome.
+
+Live: https://deamcarchersmc.com - App: /dreambook - Manual: /manual - Standard: /guardian-standard - By Howard Rice Media.
+
 # Dreamcatchers M.C. KC.MO — Cloudflare PWA v2.0.0
 
 Redesigned to follow the approved six-screen reference: charcoal/copper/blue, compact photo menu, bottom navigation, optional Stripe checkout, order timeline, kitchen, television pickup board and admin tiles. Food thumbnails are illustrative crops from the supplied concept; replace with actual clubhouse photos as desired. No menu prices or required donations. The checkout screen links to Stripe-hosted payment collection rather than collecting card details in this app. Cash App Pay is available only if Stripe offers it for the merchant and payment flow.
