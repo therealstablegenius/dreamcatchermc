@@ -8,6 +8,10 @@ Engineered to a measurable standard with published status, and a reference stand
 
 Live: https://deamcarchersmc.com - App: /dreambook - Manual: /manual - Standard: /guardian-standard - By Howard Rice Media.
 
+## Food and alcohol removed · 3.16.0
+
+The app has no menu, cart, ordering, order tracking, kitchen screen, pickup board or menu editor. The Worker refuses every ordering and kitchen route with HTTP 410, including requests from older installed copies, and there is no staff switch to turn service back on. `/menu` now shows a "No food or drink service" notice and holds the staff sign-in (`/menu?view=admin`, linked as Club Staff). Older sections below that describe the kitchen, menu or ordering are history only. Past orders stay in the D1 `orders` table and are not shown in the app. Removing these features does not by itself establish that the venue complies with food or liquor law.
+
 # Dreamcatchers M.C. KC.MO — Cloudflare PWA v2.0.0
 
 Redesigned to follow the approved six-screen reference: charcoal/copper/blue, compact photo menu, bottom navigation, optional Stripe checkout, order timeline, kitchen, television pickup board and admin tiles. Food thumbnails are illustrative crops from the supplied concept; replace with actual clubhouse photos as desired. No menu prices or required donations. The checkout screen links to Stripe-hosted payment collection rather than collecting card details in this app. Cash App Pay is available only if Stripe offers it for the merchant and payment flow.
@@ -28,13 +32,7 @@ Redesigned to follow the approved six-screen reference: charcoal/copper/blue, co
 
 ## Daily use
 
-- Menu: Food, Drinks, Snacks, Specials; search, quantity controls, notes and table references.
-- Cart: submit order without payment. Optional donations are independent of fulfillment.
-- Tracking: Received, Preparing, Ready, Collected; opt in to notifications.
-- Kitchen: enter staff secret; start preparation, mark ready, mark collected. Use the stage tabs to see each group.
-- Pickup Board: ready and preparing order numbers only. Full-screen button for TV. No customer names.
-- Admin: menu editor supports adding, editing, moving and publishing items; sold-out controls, counts and popular-item analytics (latest 300 orders), notifications, update and connection panels. Menu changes sync on polling. Use Cloudflare deployments to publish software updates; increment APP_VERSION in wrangler.toml and cache version in public/sw.js. Staff can check for new releases in the app. Not an arbitrary remote code installer.
-- QR: `pip install 'qrcode[pil]'` then `python make-qr.py https://YOUR-LIVE-URL menu-qr.png`. Print it for tables. Admin can share the deployed URL.
+See Instructions & Developer in the staff dashboard.
 
 ## Validation and limitations
 
